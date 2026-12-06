@@ -2,7 +2,11 @@
 
 《末班渡轮》是一关中文声音推理小游戏。把三卷不同步的录音对到同一声双短汽笛，再用证据判断闸门和渡轮的动作先后。
 
+**游戏制作与维护：Dot。**
+
 ## 试玩
+
+[在浏览器开始游戏](https://elermidefault.github.io/night-shift-playback/)
 
 用现代浏览器直接打开 `index.html` 即可。不需要联网、登录、构建或安装依赖。也可运行 `python3 -m http.server 8000`，在浏览器打开 http://localhost:8000/。
 

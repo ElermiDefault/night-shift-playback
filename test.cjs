@@ -8,6 +8,8 @@ const sound=source.slice(source.indexOf('function rain('),source.indexOf('functi
 const context=vm.createContext({assert});
 vm.runInContext(behavior+sound+`
 assert.equal(verdict('before'),'align');
+const keys=tracks.flatMap(t=>t.events.map(e=>key(t,e)));
+assert.equal(new Set(keys).size,keys.length);
 offsets.gate=3;offsets.office=-3;
 assert.equal(isAligned(),true);
 assert.equal(verdict('before'),'count');
