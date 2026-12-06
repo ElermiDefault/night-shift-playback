@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜班回放 · 末班渡轮</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#111715;color:#edead9;font:15px/1.55 system-ui,"PingFang SC",sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#b0ceab06 3px 4px)}main{max-width:920px;margin:auto;padding:24px 16px 70px}header{border-block:1px solid #49544c;padding:12px 0;display:flex;justify-content:space-between;gap:12px}.mono,header,small,output{font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#adb8a5}.live{color:#ffc576}h1{font-size:clamp(48px,12vw,112px);line-height:.96;margin:20px 0 12px;letter-spacing:-.07em}h2{margin:0;font-size:21px}h3{margin:0;font-size:18px}.hero{margin:38px 0 30px}.hero p{max-width:620px;color:#c1c4ae;margin:10px 0}.tag{color:#ffc576;letter-spacing:.14em}.plate{background:#222b25;border:1px solid #4c5a4d;border-radius:12px;padding:15px;margin:12px 0;box-shadow:inset 0 1px #ffffff12,0 8px 24px #0003}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.buttons,.clues{display:flex;flex-wrap:wrap;gap:7px}button{color:inherit;background:#29362c;border:1px solid #657563;border-radius:7px;font:inherit;padding:8px 11px;cursor:pointer;min-height:44px}button:hover,button[aria-pressed=true]{color:#151b14;background:#f5c47b;border-color:#f5c47b}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #8df0c4;outline-offset:3px}.primary{color:#191b12;background:#f5c47b;font-weight:700;border-color:#f5c47b}.display{position:relative;height:65px;margin:10px 0;background:repeating-linear-gradient(90deg,#263b31 0 1px,transparent 1px 6.25%),#101d16;overflow:hidden;border:1px solid #627565;border-radius:5px;touch-action:pan-y;cursor:ew-resize}.display.fixed{cursor:default}.display svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.anchor,.head{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#ffbd61;pointer-events:none}.head{background:white;width:2px;display:none}path{stroke:#8fd9ad;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}circle{fill:#ffbd61}caption{color:#c1c4ae}.clues{margin-top:10px}.clues button{font-size:13px;text-align:left}.time{color:#ffcf85}.shiftbox{display:flex;gap:5px;align-items:center}.shiftbox button{min-width:44px;padding:4px}.label{color:#bbc3aa;font-size:13px}fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;margin:0 0 8px}label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;min-height:44px;margin-right:10px}input{accent-color:#f5c47b}.feedback{min-height:1.55em;color:#ffce85}.win{color:#a8f5c0}.status{color:#8edcb0}a{color:#f5c47b}details{margin-top:10px;color:#c1c4ae}summary{cursor:pointer}.silent-note{color:#bdc6ab}.transport{margin-top:10px}.case-title{display:flex;gap:17px;align-items:baseline}.num{color:#ffc576;font-size:35px;line-height:1}.live:before{content:"●";margin-right:7px}.divider{border-top:1px dashed #61745d;margin:23px 0}.selected{font-weight:700}@media(max-width:470px){main{padding:16px 12px 40px}.hero{margin-top:32px}.plate{padding:12px}.row>div:first-child{min-width:0}.clues button{flex:1 0 100%}}
+</style></head><body>
+<main>
+<header><span>港务记录室 / FIELD TAPE</span><span class="live">REC · 01</span></header>
+<section class="hero"><div class="mono tag">声音推理 / 单案试玩</div><h1>夜班回放</h1><div class="case-title"><span class="mono num">01</span><h2>末班渡轮</h2></div><p>23:47，雨把监控洗成一片白。售票员坚称自己在船走之后才听见闸门关上。船舱、闸门和售票亭各有一卷录音，但它们的计时器不同步。</p><p><strong>问题：渡轮开始驶离时，闸门已经合上了吗？</strong></p></section>
+<section aria-labelledby="desk"><div class="row"><h2 id="desk">对齐工作台</h2><small id="sync" role="status">未同步</small></div><p class="label">同一声双短汽笛在三卷录音里都出现了。拖动音轨，或用 ＋／− 调整，把它们对到船舱的琥珀色基准线。字幕先显示原始秒数；移动后，箭头右侧是工作台上的秒数。</p>
+<div class="buttons transport"><button id="mix">▶ 播放对齐结果</button><button id="loop" aria-pressed="false">循环播放</button><button id="mute" aria-pressed="false">静音</button><button id="reset">重置对齐</button></div>
+<p id="playStatus" class="label"></p><div id="tracks"></div>
+<details><summary>需要一点提示？</summary><p>先找双短汽笛：闸门是第 4 秒，船舱是第 7 秒，售票亭是第 10 秒。先别把所有听起来像「砰」的声音当成同一次事件。</p></details></section>
+<div class="divider"></div>
+<section class="plate"><h2>交班结论</h2><p>点下三条证据：<strong>闸门合上的声音、船实际开始离岸的声音、售票员误认的声音</strong>。然后选择先后顺序。</p><p class="mono" id="count" aria-live="polite">证据 0 / 3</p><fieldset><legend>渡轮开始驶离时，闸门已经合上？</legend><label><input type="radio" name="verdict" value="before">已经合上</label><label><input type="radio" name="verdict" value="after">还没有</label></fieldset><button class="primary" id="submit">提交交班记录</button><p id="result" class="feedback" role="status"></p></section>
+<footer class="mono">港务记录室 · 原创合成音效 · 故事纯属虚构</footer>
+</main>
+<script>
+'use strict';
+const tracks=[
+{id:'gate',name:'闸门旁',note:'近距离 / 铁栏',horn:4,events:[[2,'drip','檐水打铁皮'],[4,'horn','双短汽笛'],[6,'latch','铁轮滚动，末尾卡扣两响']]},
+{id:'boat',name:'船舱里',note:'基准 / 固定',horn:7,events:[[2,'steps','两下甲板脚步'],[7,'horn','双短汽笛'],[12,'engine','螺旋桨加速，水声拉远']]},
+{id:'office',name:'售票亭',note:'隔窗 / 近桌面',horn:10,events:[[3,'drip','雨水敲玻璃'],[10,'horn','双短汽笛'],[17,'shutter','一声闷砰，接着窗撑弹响']]}];
+const offsets={gate:0,boat:0,office:0}, picked=new Set(), key=e=>e[1];
+function isAligned(){return tracks.every(t=>t.horn+offsets[t.id]===7)}
+function verdict(choice){if(!isAligned())return 'align';if(picked.size!==3)return 'count';if(!['latch','engine','shutter'].every(k=>picked.has(k)))return 'evidence';return choice==='before'?'win':choice==='after'?'wrong':'choice'}
+const $=id=>document.getElementById(id);
+const px=t=>50+(t-7)*4.5;
+const NS='http://www.w3.org/2000/svg';
+const label=t=>t>0?'+'+t:String(t);
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function svgEl(n,attrs){let e=document.createElementNS(NS,n);for(let k in attrs)e.setAttribute(k,attrs[k]);return e}
+function draw(t){
+ const svg=$('wave-'+t.id), dx=offsets[t.id];
+ svg.replaceChildren();
+ let d='';
+ for(let i=0;i<=320;i++){let s=7+(i/3.2-50)/4.5;
+   let amp=t.events.reduce((a,[u,k])=>a+(k==='horn'?15:11)*Math.exp(-Math.abs(s-u-dx)*(k==='engine'?1.5:4)),3);
+   let v=Math.sin(i*1.47)*Math.cos(i*.598+idHash(t.id))*amp;
+   d+=(i?' L':'M')+(i/3.2)+' '+(30+v).toFixed(2)}
+ svg.append(svgEl('path',{d}));
+ for(const [s] of t.events)svg.append(svgEl('circle',{cx:px(s+dx),cy:49,r:.55}));
+ for(const b of $('tracks').querySelectorAll('[data-track='+t.id+'] [data-sec]')){let raw=Number(b.dataset.sec);b.querySelector('.time').textContent=String(raw).padStart(2,'0')+'s'+(dx?' → '+String(raw+dx)+'s':'')}
+ $('offset-'+t.id).textContent=t.id==='boat'?'基准':label(dx)+' 秒';
+ let aligned=isAligned();
+ $('sync').textContent=aligned?'● 三卷汽笛已对齐':'○ 待对齐 · '+tracks.filter(a=>a.horn+offsets[a.id]===7).length+'/3';
+ $('sync').classList.toggle('status',aligned);
+}
+function idHash(s){return [...s].reduce((n,c)=>n+c.charCodeAt(0),0)}
+function shift(t,n){offsets[t.id]=clamp(n,-6,6);draw(t)}
+function updateCount(){
+ $('count').textContent='证据 '+picked.size+' / 3';
+ for(const b of document.querySelectorAll('[data-evidence]'))b.setAttribute('aria-pressed',String(picked.has(b.dataset.evidence)));
+}
+for(const t of tracks){
+ let a=document.createElement('article');a.className='plate';a.dataset.track=t.id;
+ a.innerHTML='<div class="row"><div><small>磁带 '+String(tracks.indexOf(t)+1).padStart(2,'0')+' · '+t.note+'</small><h3>'+t.name+'</h3></div><button class="solo">▶ 单独播放</button></div><div class="display'+(t.id==='boat'?' fixed':'')+'" aria-hidden="true"><svg id="wave-'+t.id+'" viewBox="0 0 100 60" preserveAspectRatio="none"></svg><span class="anchor"></span><span class="head"></span></div><div class="row"><small>▲ 琥珀线：船舱汽笛</small><div class="shiftbox">'+(t.id==='boat'?'':'<button class="minus" aria-label="'+t.name+'向左移一秒">−</button>')+'<output id="offset-'+t.id+'"></output>'+(t.id==='boat'?'':'<button class="plus" aria-label="'+t.name+'向右移一秒">＋</button>')+'</div></div><div class="clues" aria-label="'+t.name+'的声音字幕与证据"></div>';
+ $('tracks').append(a);
+ a.querySelector('.solo').onclick=()=>startPlay(t);
+ for(const e of t.events){let b=document.createElement('button');b.dataset.evidence=key(e);b.dataset.sec=e[0];b.setAttribute('aria-pressed','false');b.innerHTML='<span class="time">'+String(e[0]).padStart(2,'0')+'s</span>　'+e[2];if(e[1]==='horn')b.dataset.evidence=t.id+'-horn';
+ b.onclick=()=>{let k=b.dataset.evidence;if(picked.has(k))picked.delete(k);else if(picked.size<3)picked.add(k);else{$('result').textContent='已经选了三条，先取消一条才能替换。';return}updateCount()};a.querySelector('.clues').append(b)}
+ if(t.id!=='boat'){
+   a.querySelector('.minus').onclick=()=>shift(t,offsets[t.id]-1);
+   a.querySelector('.plus').onclick=()=>shift(t,offsets[t.id]+1);
+   let drag=null;const surface=a.querySelector('.display');
+   surface.onpointerdown=e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,old:offsets[t.id]};surface.setPointerCapture(e.pointerId)};
+   surface.onpointermove=e=>{if(drag?.id===e.pointerId&&Math.abs(e.clientX-drag.x)>Math.abs(e.clientY-drag.y)*.85)shift(t,drag.old+Math.round((e.clientX-drag.x)/(surface.clientWidth*.045)))};
+   surface.onpointerup=surface.onpointercancel=()=>{drag=null};
+ }draw(t);
+}
+let ac,master,active,raf,muted=false,repeat=false,token=0,buffers=new Map();
+function rain(seed){let n=seed|0;return ()=>{n=(Math.imul(n,1664525)+1013904223)|0;return n/2147483648}}
+function sample(t,s,noise){
+ let x=noise*.022+Math.sin(s*19)*.007;
+ for(const [at,k] of t.events){let d=s-at;if(d<0)continue;
+ const wave=f=>Math.sin(2*Math.PI*f*d);
+ if(k==='horn'&&d<.93){let part=d<.37?d:d-.46;if(part>=0&&part<.38){let envelope=Math.min(1,part*30,.38*18-part*18);x+=(wave(138)*.7+wave(214)*.23)*envelope*.36}}
+ if(k==='drip'&&d<.5)x+=wave(830)*Math.exp(-d*17)*.13;
+ if(k==='steps'&&d<.45)x+=noise*(Math.exp(-d*32)+(d>.2?Math.exp(-(d-.2)*30):0))*.24;
+ if(k==='latch'&&d<.78)x+=noise*Math.exp(-d*4)*.16+wave(670)*(Math.exp(-d*27)+(d>.23?Math.exp(-(d-.23)*25):0))*.23;
+ if(k==='shutter'&&d<.7)x+=(wave(62)*.55+noise*.45)*Math.exp(-d*14)*.44+(d>.25?wave(912)*Math.exp(-(d-.25)*19)*.13:0);
+ if(k==='engine'&&d<3)x+=(Math.sin(2*Math.PI*(43*d+4*d*d))*.19+noise*.08)*Math.min(1,d*4)*Math.max(0,1-d/3)}
+ return x;
+}
+function getBuffer(t){if(buffers.has(t.id))return buffers.get(t.id);let b=ac.createBuffer(1,ac.sampleRate*21,ac.sampleRate),a=b.getChannelData(0),n=rain(idHash(t.id));for(let i=0;i<a.length;i++)a[i]=sample(t,i/ac.sampleRate,n());buffers.set(t.id,b);return b}
+function stop(){token++;if(active){for(const s of active.sources){try{s.stop()}catch{}s.disconnect()}active=null}cancelAnimationFrame(raf);for(const h of document.querySelectorAll('.head'))h.style.display='none';$('mix').textContent='▶ 播放对齐结果';for(const b of document.querySelectorAll('.solo'))b.textContent='▶ 单独播放'}
+async function startPlay(only){
+ let same=active?.only===only&&active;stop();if(same){$('playStatus').textContent='已停止';return}
+ let stamp=token;
+ try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}if(!muted)await ac.resume()}catch{}
+ if(stamp!==token)return;
+ const list=only?[only]:tracks, ds=list.map(t=>only?0:offsets[t.id]), base=Math.min(...ds), duration=only?21:Math.max(...ds)+21-base, sources=[];
+ if(ac&&ac.state==='running'){master.gain.value=muted?0:1/list.length;const audio=list.map(getBuffer);let begins=ac.currentTime+.045;
+ for(let i=0;i<list.length;i++){let s=ac.createBufferSource();s.buffer=audio[i];s.connect(master);s.start(begins+ds[i]-base);sources.push(s)}}
+ else if(!muted){muted=true;$('mute').setAttribute('aria-pressed','true')}
+ active={only,sources};const start=performance.now();
+ if(only)document.querySelector('[data-track='+only.id+'] .solo').textContent='■ 停止';else $('mix').textContent='■ 停止回放';
+ function frame(now){if(stamp!==token)return;const sec=(now-start)/1000;if(sec>=duration){stop();if(repeat)startPlay(only);else $('playStatus').textContent='播放完毕';return}
+ $('playStatus').textContent=(only?only.name:'对齐回放')+' · '+sec.toFixed(1)+' 秒'+(muted?' · 静音':'');
+ for(const t of list){const h=document.querySelector('[data-track='+t.id+'] .head');h.style.left=clamp(px(sec+base+(only?offsets[t.id]:0)),0,100)+'%';h.style.display='block'}raf=requestAnimationFrame(frame)}
+ raf=requestAnimationFrame(frame);
+}
+$('mix').onclick=()=>startPlay(undefined);
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(muted));const only=active?.only;if(active){stop();startPlay(only)}};
+$('loop').onclick=()=>{repeat=!repeat;$('loop').setAttribute('aria-pressed',String(repeat))};
+$('reset').onclick=()=>{stop();$('playStatus').textContent='已重置对齐';for(const t of tracks)shift(t,0)};
+$('submit').onclick=()=>{
+ const choice=document.querySelector('[name=verdict]:checked')?.value,code=verdict(choice);
+ const messages={align:'先对齐三卷录音里的双短汽笛。',count:'请先选齐三条证据。',evidence:'证据还不对。除了闸门和船舱，也要指出售票亭自己录到的那声「砰」。',choice:'请选择一个结论。',wrong:'再比一下：对齐后的铁轮卡扣声和螺旋桨加速声，哪一个先？',win:'交班记录已归档。对齐后，铁轮卡扣出现在第 9 秒，螺旋桨开始加速在第 12 秒。售票亭听到的是第 14 秒窗撑弹响前的闷砰，不是闸门。船驶离前，闸门已经合上。'};
+ $('result').textContent=messages[code];$('result').classList.toggle('win',code==='win');
+};
+</script></body></html>
