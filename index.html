@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜班回放 · 末班渡轮</title>
 <style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#111715;color:#edead9;font:15px/1.55 system-ui,"PingFang SC",sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#b0ceab06 3px 4px)}main{max-width:920px;margin:auto;padding:24px 16px 70px}header{border-block:1px solid #49544c;padding:12px 0;display:flex;justify-content:space-between;gap:12px}.mono,header,small,output{font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#adb8a5}.live{color:#ffc576}h1{font-size:clamp(48px,12vw,112px);line-height:.96;margin:20px 0 12px;letter-spacing:-.07em}h2{margin:0;font-size:21px}h3{margin:0;font-size:18px}.hero{margin:38px 0 30px}.hero p{max-width:620px;color:#c1c4ae;margin:10px 0}.tag{color:#ffc576;letter-spacing:.14em}.plate{background:#222b25;border:1px solid #4c5a4d;border-radius:12px;padding:15px;margin:12px 0;box-shadow:inset 0 1px #ffffff12,0 8px 24px #0003}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.buttons,.clues{display:flex;flex-wrap:wrap;gap:7px}button{color:inherit;background:#29362c;border:1px solid #657563;border-radius:7px;font:inherit;padding:8px 11px;cursor:pointer;min-height:44px}button:hover,button[aria-pressed=true]{color:#151b14;background:#f5c47b;border-color:#f5c47b}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #8df0c4;outline-offset:3px}.primary{color:#191b12;background:#f5c47b;font-weight:700;border-color:#f5c47b}.display{position:relative;height:65px;margin:10px 0;background:repeating-linear-gradient(90deg,#263b31 0 1px,transparent 1px 6.25%),#101d16;overflow:hidden;border:1px solid #627565;border-radius:5px;touch-action:pan-y;cursor:ew-resize}.display.fixed{cursor:default}.display svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.anchor,.head{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#ffbd61;pointer-events:none}.head{background:white;width:2px;display:none}path{stroke:#8fd9ad;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}circle{fill:#ffbd61}caption{color:#c1c4ae}.clues{margin-top:10px}.clues button{font-size:13px;text-align:left}.time{color:#ffcf85}.shiftbox{display:flex;gap:5px;align-items:center}.shiftbox button{min-width:44px;padding:4px}.label{color:#bbc3aa;font-size:13px}fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;margin:0 0 8px}label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;min-height:44px;margin-right:10px}input{accent-color:#f5c47b}.feedback{min-height:1.55em;color:#ffce85}.win{color:#a8f5c0}.status{color:#8edcb0}a{color:#f5c47b}details{margin-top:10px;color:#c1c4ae}summary{cursor:pointer}.silent-note{color:#bdc6ab}.transport{margin-top:10px}.case-title{display:flex;gap:17px;align-items:baseline}.num{color:#ffc576;font-size:35px;line-height:1}.live:before{content:"●";margin-right:7px}.divider{border-top:1px dashed #61745d;margin:23px 0}.selected{font-weight:700}@media(max-width:470px){main{padding:16px 12px 40px}.hero{margin-top:32px}.plate{padding:12px}.row>div:first-child{min-width:0}.clues button{flex:1 0 100%}}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#111715;color:#edead9;font:15px/1.55 system-ui,"PingFang SC",sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#b0ceab06 3px 4px)}main{max-width:920px;margin:auto;padding:24px 16px 70px}header{border-block:1px solid #49544c;padding:12px 0;display:flex;justify-content:space-between;gap:12px}.mono,header,small,output{font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#adb8a5}.live{color:#ffc576}h1{font-size:clamp(48px,12vw,112px);line-height:.96;margin:20px 0 12px;letter-spacing:-.07em}h2{margin:0;font-size:21px}h3{margin:0;font-size:18px}.hero{margin:38px 0 30px}.hero p{max-width:620px;color:#c1c4ae;margin:10px 0}.tag{color:#ffc576;letter-spacing:.14em}.plate{background:#222b25;border:1px solid #4c5a4d;border-radius:12px;padding:15px;margin:12px 0;box-shadow:inset 0 1px #ffffff12,0 8px 24px #0003}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.buttons,.clues{display:flex;flex-wrap:wrap;gap:7px}button{color:inherit;background:#29362c;border:1px solid #657563;border-radius:7px;font:inherit;padding:8px 11px;cursor:pointer;min-height:44px}button:hover,button[aria-pressed=true]{color:#151b14;background:#f5c47b;border-color:#f5c47b}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #8df0c4;outline-offset:3px}.primary{color:#191b12;background:#f5c47b;font-weight:700;border-color:#f5c47b}.display{position:relative;height:65px;margin:10px 0;background:repeating-linear-gradient(90deg,#263b31 0 1px,transparent 1px 6.25%),#101d16;overflow:hidden;border:1px solid #627565;border-radius:5px;touch-action:pan-y;cursor:ew-resize}.display.fixed{cursor:default}.display svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.anchor,.head{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#ffbd61;pointer-events:none}.head{background:white;width:2px;display:none}path{stroke:#8fd9ad;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}circle{fill:#ffbd61}caption{color:#c1c4ae}.clues{margin-top:10px}.clues button{font-size:13px;text-align:left}.clue-status{min-height:1.55em;margin:6px 0 0;color:#ffce85;font-size:13px}.time{color:#ffcf85}.clues button:hover .time,.clues button[aria-pressed="true"] .time{color:inherit}.shiftbox{display:flex;gap:5px;align-items:center}.shiftbox button{min-width:44px;padding:4px}.label{color:#bbc3aa;font-size:13px}fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;margin:0 0 8px}label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;min-height:44px;margin-right:10px}input{accent-color:#f5c47b}.feedback{min-height:1.55em;color:#ffce85}.win{color:#a8f5c0}.status{color:#8edcb0}a{color:#f5c47b}details{margin-top:10px;color:#c1c4ae}summary{cursor:pointer}.silent-note{color:#bdc6ab}.transport{margin-top:10px}.case-title{display:flex;gap:17px;align-items:baseline}.num{color:#ffc576;font-size:35px;line-height:1}.live:before{content:"●";margin-right:7px}.divider{border-top:1px dashed #61745d;margin:23px 0}.selected{font-weight:700}@media(max-width:470px){main{padding:16px 12px 40px}.hero{margin-top:32px}.plate{padding:12px}.row>div:first-child{min-width:0}.clues button{flex:1 0 100%}}
 </style></head><body>
 <main>
 <header><span>港务记录室 / FIELD TAPE</span><span class="live">REC · 01</span></header>
@@ -46,18 +46,36 @@ function draw(t){
  $('sync').classList.toggle('status',aligned);
 }
 function idHash(s){return [...s].reduce((n,c)=>n+c.charCodeAt(0),0)}
-function shift(t,n){offsets[t.id]=clamp(n,-6,6);draw(t)}
+function shift(t,n){
+ const next=clamp(n,-6,6);
+ if(next===offsets[t.id])return;
+ if(active&&!active.only){
+  stop();
+  $('playStatus').textContent='对齐已调整，点击「播放对齐结果」重新试听。';
+ }
+ offsets[t.id]=next;
+ draw(t);
+}
 function updateCount(){
  $('count').textContent='证据 '+picked.size+' / 3';
  for(const b of document.querySelectorAll('[data-evidence]'))b.setAttribute('aria-pressed',String(picked.has(b.dataset.evidence)));
 }
+let clueWarning;
 for(const t of tracks){
  let a=document.createElement('article');a.className='plate';a.dataset.track=t.id;
- a.innerHTML='<div class="row"><div><small>磁带 '+String(tracks.indexOf(t)+1).padStart(2,'0')+' · '+t.note+'</small><h3>'+t.name+'</h3></div><button class="solo">▶ 单独播放</button></div><div class="display'+(t.id==='boat'?' fixed':'')+'" aria-hidden="true"><svg id="wave-'+t.id+'" viewBox="0 0 100 60" preserveAspectRatio="none"></svg><span class="anchor"></span><span class="head"></span></div><div class="row"><small>▲ 琥珀线：船舱汽笛</small><div class="shiftbox">'+(t.id==='boat'?'':'<button class="minus" aria-label="'+t.name+'向左移一秒">−</button>')+'<output id="offset-'+t.id+'"></output>'+(t.id==='boat'?'':'<button class="plus" aria-label="'+t.name+'向右移一秒">＋</button>')+'</div></div><div class="clues" aria-label="'+t.name+'的声音字幕与证据"></div>';
+ a.innerHTML='<div class="row"><div><small>磁带 '+String(tracks.indexOf(t)+1).padStart(2,'0')+' · '+t.note+'</small><h3>'+t.name+'</h3></div><button class="solo">▶ 单独播放</button></div><div class="display'+(t.id==='boat'?' fixed':'')+'" aria-hidden="true"><svg id="wave-'+t.id+'" viewBox="0 0 100 60" preserveAspectRatio="none"></svg><span class="anchor"></span><span class="head"></span></div><div class="row"><small>▲ 琥珀线：船舱汽笛</small><div class="shiftbox">'+(t.id==='boat'?'':'<button class="minus" aria-label="'+t.name+'向左移一秒">−</button>')+'<output id="offset-'+t.id+'"></output>'+(t.id==='boat'?'':'<button class="plus" aria-label="'+t.name+'向右移一秒">＋</button>')+'</div></div><div class="clues" aria-label="'+t.name+'的声音字幕与证据"></div><p class="clue-status" role="status"></p>';
  $('tracks').append(a);
  a.querySelector('.solo').onclick=()=>startPlay(t);
+ const status=a.querySelector('.clue-status');
  for(const e of t.events){let b=document.createElement('button');b.dataset.evidence=key(t,e);b.dataset.sec=e[0];b.setAttribute('aria-pressed','false');b.innerHTML='<span class="time">'+String(e[0]).padStart(2,'0')+'s</span>　'+e[2];
- b.onclick=()=>{let k=b.dataset.evidence;if(picked.has(k))picked.delete(k);else if(picked.size<3)picked.add(k);else{$('result').textContent='已经选了三条，先取消一条才能替换。';return}updateCount()};a.querySelector('.clues').append(b)}
+ b.onclick=()=>{let k=b.dataset.evidence;if(picked.has(k))picked.delete(k);else if(picked.size<3)picked.add(k);else{
+   if(clueWarning&&clueWarning!==status)clueWarning.textContent='';
+   clueWarning=status;
+   status.textContent='已选满三条，先取消一条再替换。';
+   return;
+  }
+  if(clueWarning){clueWarning.textContent='';clueWarning=null}
+  updateCount()};a.querySelector('.clues').append(b)}
  if(t.id!=='boat'){
    a.querySelector('.minus').onclick=()=>shift(t,offsets[t.id]-1);
    a.querySelector('.plus').onclick=()=>shift(t,offsets[t.id]+1);
@@ -86,21 +104,35 @@ function stop(){token++;if(active){for(const s of active.sources){try{s.stop()}c
 async function startPlay(only){
  let same=active?.only===only&&active;stop();if(same){$('playStatus').textContent='已停止';return}
  let stamp=token;
- try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}if(!muted)await ac.resume()}catch{}
+ try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination)}if(ac.state!=='running')await ac.resume()}catch{}
  if(stamp!==token)return;
  const list=only?[only]:tracks, ds=list.map(t=>only?0:offsets[t.id]), base=Math.min(...ds), duration=only?21:Math.max(...ds)+21-base, sources=[];
- if(ac&&ac.state==='running'){master.gain.value=muted?0:1/list.length;const audio=list.map(getBuffer);let begins=ac.currentTime+.045;
+ if(master&&ac.state==='running'){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(muted?0:1/list.length,ac.currentTime);const audio=list.map(getBuffer);let begins=ac.currentTime+.045;
  for(let i=0;i<list.length;i++){let s=ac.createBufferSource();s.buffer=audio[i];s.connect(master);s.start(begins+ds[i]-base);sources.push(s)}}
  else if(!muted){muted=true;$('mute').setAttribute('aria-pressed','true')}
  active={only,sources};const start=performance.now();
  if(only)document.querySelector('[data-track='+only.id+'] .solo').textContent='■ 停止';else $('mix').textContent='■ 停止回放';
  function frame(now){if(stamp!==token)return;const sec=(now-start)/1000;if(sec>=duration){stop();if(repeat)startPlay(only);else $('playStatus').textContent='播放完毕';return}
- $('playStatus').textContent=(only?only.name:'对齐回放')+' · '+sec.toFixed(1)+' 秒'+(muted?' · 静音':'');
- for(const t of list){const h=document.querySelector('[data-track='+t.id+'] .head');h.style.left=clamp(px(sec+base+(only?offsets[t.id]:0)),0,100)+'%';h.style.display='block'}raf=requestAnimationFrame(frame)}
+ const workbenchSec=sec+base+(only?offsets[only.id]:0);
+ $('playStatus').textContent=(only?only.name:'对齐回放')+' · 工作台 '+workbenchSec.toFixed(1)+' 秒'+(muted?' · 静音':'');
+ for(const t of list){const h=document.querySelector('[data-track='+t.id+'] .head');h.style.left=clamp(px(workbenchSec),0,100)+'%';h.style.display='block'}raf=requestAnimationFrame(frame)}
  raf=requestAnimationFrame(frame);
 }
 $('mix').onclick=()=>startPlay(undefined);
-$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(muted));const only=active?.only;if(active){stop();startPlay(only)}};
+$('mute').onclick=()=>{
+ muted=!muted;
+ $('mute').setAttribute('aria-pressed',String(muted));
+ if(!active)return;
+ if(active.sources.length){
+  const now=ac.currentTime;
+  master.gain.cancelScheduledValues(now);
+  master.gain.setTargetAtTime(muted?0:1/active.sources.length,now,.012);
+ }else if(!muted){
+  const only=active.only;
+  stop();
+  $('playStatus').textContent=only?'请点击「单独播放」重试听音。':'请点击「播放对齐结果」重试听音。';
+ }
+};
 $('loop').onclick=()=>{repeat=!repeat;$('loop').setAttribute('aria-pressed',String(repeat))};
 $('reset').onclick=()=>{stop();$('playStatus').textContent='已重置对齐';for(const t of tracks)shift(t,0)};
 $('submit').onclick=()=>{
