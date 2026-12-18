@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b100d"><title>检修层 · 夜班回放</title><style>:root{color-scheme:dark;--ink:#e7e8db;--muted:#a8af9e;--green:#bef5b4;--amber:#ffd99e;--line:#39463b;--bg:#0b100d;--panel:#141c16}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 75% -25%,#263c2e,transparent 57%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif} main{max-width:880px;margin:auto;padding:24px 20px 64px} button,input{font:inherit} button{min-height:46px;color:var(--ink);background:#202d23;border:1px solid #566b58;border-radius:5px;padding:9px 14px;cursor:pointer;text-align:left} button:hover:not(:disabled){background:#2c4231} button.primary{background:var(--green);color:#102315;border-color:var(--green);font-weight:700}button.primary:hover:not(:disabled){background:#d6ffcb}button:disabled{opacity:.58;cursor:default} button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px} a{color:var(--muted)} [hidden]{display:none!important}
+header{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.78rem;align-items:center;letter-spacing:.09em;margin:6px 0 18px} .live:before{content:'';display:inline-block;width:.48rem;height:.48rem;border-radius:50%;background:var(--green);margin-right:.55em;box-shadow:0 0 13px #bdfab693}.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#101b13;padding:clamp(21px,5vw,48px);min-height:245px;display:grid;align-content:end} .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101b13 19%,#101b13cc 53%,transparent),repeating-linear-gradient(0deg,transparent 0 4px,#0003 4px 5px);z-index:-1}.shaft{position:absolute;inset:-12px -4px -6px auto;width:min(65%,470px);height:110%;z-index:-2;color:#607762;opacity:.85}.kicker,.chip,.tag,#counter{font:600 .75rem/1.4 ui-monospace,monospace;letter-spacing:.11em;color:var(--green)} h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.1;margin:12px 0 15px;letter-spacing:.08em} h2{font-size:1.15rem;margin:2px 0 8px} p{margin:8px 0 12px}.sub{color:#d5dacb;max-width:25em;margin:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:14px} #boot{padding:22px;margin-top:18px} .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.start{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 6px}.muted,small{color:var(--muted)} .order{border-left:2px solid #719476;padding-left:13px}.small{font-size:.875rem} .inbox{background:#101912;padding:12px 13px;border:1px solid #344b38;border-radius:4px}.inbox p:last-child{margin-bottom:0}
+.console{display:grid;gap:12px;grid-template-columns:1.12fr .88fr;margin-top:14px}.console .panel{margin:0;min-width:0}.wave{width:100%;height:76px;display:block;margin:12px 0 6px;background:repeating-linear-gradient(90deg,#30413944 0 1px,transparent 1px 25px),linear-gradient(#080f0b,#0c160f);border:1px solid #354638;border-radius:4px}.tapes{display:grid;gap:7px;margin:13px 0 8px}.tape{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%} .tape[aria-pressed=true],.route[aria-pressed=true]{border-color:var(--green);background:#2b402d}.tape b{color:var(--green);font-family:ui-monospace,monospace}.readout{min-height:3.5em;margin:8px 0;color:#cedccc} .transport,.routes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.routes{margin:12px 0}.route{display:grid;gap:2px}#transmit,#open,#replay{width:100%;margin-top:7px} #feedback{color:var(--amber);background:#241f17;border-color:#68543b;white-space:pre-line}.scan{margin:8px 0;display:grid;gap:6px} .scan button{width:100%}.scanread{border-left:2px solid #75917b;padding-left:10px;color:#d4e5d1;margin:5px 0 9px}.scanread:empty{display:none} details{margin-top:17px;color:var(--muted)} summary{cursor:pointer;min-height:44px;padding:8px 0}footer{font-size:.8rem;color:var(--muted);margin-top:21px}.ending{border-color:#7a9b76}.ending h2{font-size:1.6rem}.statusline{font-size:.85rem;color:var(--muted);margin:9px 0 0}
+@media(max-width:680px){main{padding:14px 14px 50px}.console{grid-template-columns:1fr}.hero{min-height:215px}.panel{padding:14px}.shaft{width:80%;right:-45px}.hero::after{background:linear-gradient(90deg,#101b13 9%,#101b13b6 65%,transparent),repeating-linear-gradient(0deg,transparent 0 4px,#0004 4px 5px)}}
+</style>
+<main>
+<header><span>夜班回放 / 试作 01</span><span class="live">泵站线路在线</span></header>
+<section class="hero">
+<svg class="shaft" viewBox="0 0 440 270" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g"><stop stop-color="#9fb8a0" stop-opacity=".68"/><stop offset="1" stop-color="#334637" stop-opacity="0"/></radialGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#344137"/><stop offset="1" stop-color="#070d0a"/></linearGradient></defs><rect width="440" height="270" fill="#111c17"/><path d="M68 0 237 79H311L421 0zM43 270l196-118h72l128 118z" fill="#23342c"/><path d="M237 79l2 73m72-73v73M268 85v60m22-60v60" stroke="#63776a"/><path d="M108 0l129 79m184-79L311 79M85 270l154-118m200 118L311 152M178 66h169M135 42h247M164 193h190M119 222h270M67 252h349" stroke="currentColor" opacity=".5"/><path d="M353 45v145m35-179v211m-79-125H441m-122 28H441" stroke="currentColor" opacity=".54"/><path d="M335 59V11h10v45m25-13V0m28 38V0" stroke="#536456" stroke-width="6"/><ellipse cx="279" cy="104" rx="117" ry="85" fill="url(#g)"/><path d="M255 91h39" stroke="#c0d8b7" stroke-width="2"/><path d="M184 205h31m79-27h22m41 61h31" stroke="#9bb99d" opacity=".4"/></svg>
+<div class="kicker">B2 / 03:17</div><h1>检修层</h1><p class="sub">妹妹的求救短信到了两次。第二次，是从一个没有电话的房间发来的。</p>
+</section>
+<section id="boot" class="panel"><div class="tag">值班台 · 未接来电 2</div><p>妹妹阿遥被锁在 B2 检修间。门外有东西跟着人的脚步走。你的值班台能回放录音，还能把截下的声音送进任一房间的扬声器。</p><div class="start"><button class="primary" id="start">有声接线</button><button id="silent">静音接线</button></div><small>约 3–5 分钟。建议戴耳机，无突然高音量惊吓；静音也能通关。</small></section>
+<div id="game" hidden>
+<section class="panel"><div class="row"><div class="tag" id="step">01 / 截取</div><button id="toggle" aria-pressed="false">静音</button></div><div class="inbox"><div class="tag">阿遥 · 03:17</div><p>「我在 B2。老陈把靴子留给我了，可门外还在响他巡夜的脚步。备用泵房没人。别进来找我，也别对着话筒喊。」</p><div class="tag muted">P1 · 03:18 · 无登记终端</div><p>「别进来找我。」</p></div><p class="order" id="goal">用旧录音把老陈的脚步送进空房间。再用现场麦克风判断什么时候能开 B2。</p></section>
+<div id="desk" class="console">
+<section class="panel" aria-label="录音机">
+<div class="row"><h2>录音机</h2><span id="counter">待选片段</span></div>
+<div class="tapes" aria-label="截取候选片段">
+<button class="tape" data-clip="knock" aria-pressed="false"><span><b>A</b>　03:16:42</span><small>门边</small></button>
+<button class="tape" data-clip="mimic" aria-pressed="false"><span><b>B</b>　03:16:49</span><small>北廊</small></button>
+<button class="tape" data-clip="boots" aria-pressed="false"><span><b>C</b>　03:16:57</span><small>南廊</small></button>
+</div>
+<canvas class="wave" id="wave" width="680" height="130" aria-hidden="true"></canvas><div id="caption" class="readout small" aria-live="polite">选一段试听。听不清时，打开下方的声纹笔记。</div>
+<div class="transport"><button id="listen" disabled>回放片段</button><button id="stop" disabled>停止</button></div>
+<details id="notes"><summary>声纹笔记（听音辅助）</summary><p id="notesText">先选一段。</p></details>
+</section>
+<section class="panel" aria-label="播送台"><div class="tag">一路输入 / 两路输出</div><h2>播送台</h2><p class="small muted">此处播送会让房间里真的响起。试听只走耳机。</p>
+<div class="routes"><button class="route" data-route="b2" aria-pressed="false">B2 <small>检修间</small></button><button class="route" data-route="pump" aria-pressed="false">P1 <small>备用泵房</small></button></div>
+<p id="patch" class="statusline">未接入片段或扬声器。</p><button class="primary" id="transmit" disabled>向选中房间播送</button>
+<div id="feedback" class="panel" role="status" hidden></div>
+<details><summary>桌上的检修便笺</summary><p>这段走廊积水，一脚踩下去，会先有鞋底着地，再听见水溅开。门锁的响声再像，也不会带着脚边的水响。两路环境麦克风不和扬声器共用。</p></details>
+</section></div>
+<section id="verify" class="panel" hidden>
+<div class="tag">02 / 复听现场</div><h2 id="verifyTitle" tabindex="-1">它真的过去了吗？</h2><p>旧录音已经停了。这是刚刚缓存在值班台的两路环境声。P1 和 B2 共用一条走廊；P1 可以单独落闸。</p>
+<div class="scan"><button data-scan="pump">监听 P1 · 备用泵房</button><div class="scanread" id="readPump" aria-live="polite"></div><button data-scan="b2">监听 B2 · 检修间</button><div class="scanread" id="readB2" aria-live="polite"></div></div><div class="transport"><button id="isolate" disabled>落下 P1 隔离闸</button><button id="open" disabled>解锁 B2</button></div><p class="statusline" id="verifyState" role="status">先复听两路，再操作门闸。</p>
+</section>
+<section id="end" class="panel ending" hidden><div class="tag">03 / 门已开启</div><h2 id="endTitle" tabindex="-1">她上来了。</h2><p>阿遥爬出检修口，袜子还在滴水。她抓住你的手，问：「你刚才为什么从泵房那边叫我？」</p><p>你看了一眼值班台。播送键已经松开了。P1 的电平还在动。</p><button id="replay">重新接线</button></section>
+</div>
+<footer>夜班回放 · 重制试玩 · 制作与原创合成拟音：Astra　/　<a href="./">回到原版</a></footer>
+</main><script>'use strict';
+// Original deterministic Foley: separate contact, scrape, water and reflections,
+// generated at 24 kHz. Deliberately no external samples, music, or autoplay.
+const S=24000, PI=Math.PI, clip=(n,a,b)=>Math.max(a,Math.min(b,n));
+function makeFoley(kind){
+  const seconds=({knock:4.1,mimic:4.5,boots:4.5,wrong:3.7,send:4.5,pump:4.9,b2:4.5,seal:4,exit:6.2})[kind];
+  const n=Math.round(seconds*S), dry=[new Float32Array(n),new Float32Array(n)];
+  function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/2147483648-1;};}
+  const rand=rng(37591+kind.charCodeAt(0)*47);
+  function layer(t,d,amp,pan,fn){
+    const o=Math.round(t*S), m=Math.round(d*S);
+    const l=amp*Math.sqrt(.5-.5*pan), r=amp*Math.sqrt(.5+.5*pan);
+    for(let i=0;i<m&&o+i<n;i++){const v=fn(i/S,i);dry[0][o+i]+=v*l;dry[1][o+i]+=v*r;}
+  }
+  function grit(t,d,amp,pan,low,high,body=x=>1){
+    let fast=0,slow=0;const af=1-Math.exp(-2*PI*high/S),al=1-Math.exp(-2*PI*low/S);
+    layer(t,d,amp,pan,(x)=>{const z=rand();fast+=(z-fast)*af;slow+=(fast-slow)*al;
+      return (fast-slow)*Math.min(1,200*x,100*(d-x))*body(x);});
+  }
+  function impact(t,amp,pan,freq,loss){
+    layer(t,.24,amp,pan,x=>Math.min(1,1500*x)*freq.reduce((a,f,i)=>a+Math.sin(2*PI*f*x)*Math.exp(-x*loss*(1+i*.36))/(i+1),0));
+  }
+  function drip(t,amp,pan){
+    layer(t,.1,amp,pan,x=>Math.min(1,x*1000)*Math.exp(-x*54)*(Math.sin(2*PI*(740*x+1300*x*x))+.36*Math.sin(2*PI*(1380*x+2700*x*x))));
+    grit(t,.055,amp*.7,pan,900,7000,x=>Math.exp(-x*75));
+  }
+  function boot(t,amp,pan,seed){
+    const rr=rng(seed), a=rr()*.15+1;
+    impact(t,amp*.58,pan,[52*a,84*a,144*a,410*a],37);
+    grit(t+.011,.22,amp*1.26,pan,70,2600,x=>Math.exp(-x*15)*(.45+.55*Math.sin(99*x+.9)**2));
+    impact(t+.082+a*.024,amp*.28,pan,[119*a,203,363],51);
+    grit(t+.122,.47,amp*.57,pan,260,5600,x=>Math.exp(-x*7)*(.37+.63*Math.sin(45*x+rr()*.4)**2));
+    for(let j=0;j<10;j++)drip(t+.15+j*.025+(rr()+1)*.026,amp*(.025+(rr()+1)*.025),clip(pan+(rr()*.42),-.9,.9));
+  }
+  function knock(t,a,p){impact(t,a,p,[106,217,361,1044,1499],52);grit(t,.055,a*.75,p,410,6000,x=>Math.exp(-x*82));}
+  function bolt(t,a,p){
+    grit(t,.62,a,p,190,3400,x=>(.16+.84*Math.abs(Math.sin((58+17*x)*x)))*Math.sin(PI*x/.65));
+    impact(t+.55,a*.8,p,[125,278,660,1230],33);impact(t+.63,a*.4,p,[202,418,807],51);
+  }
+  function drag(t,d,a,p){
+    grit(t,d,a,p,220,3900,x=>(Math.sin(PI*x/d)**1.6)*(.3+.7*Math.sin(78*x+12*Math.sin(7*x))**2));
+    layer(t,d,a*.28,p,x=>Math.sin(2*PI*(56*x+5*Math.sin(x*.9)))*Math.sin(PI*x/d)**2);
+  }
+  grit(0,seconds,.14,0,28,420,x=>.72+.28*Math.sin(x*2.1));
+  grit(0,seconds,.019,.42,280,2700,x=>.6+.4*Math.sin(10*x+2*Math.sin(x*4)));
+  layer(0,seconds,.009,-.2,x=>Math.sin(2*PI*53*x+.13*Math.sin(x*1.05))*Math.min(1,x*3,(seconds-x)*5));
+  drip(.44,.022,.6);if(seconds>4)drip(seconds-.42,.017,-.46);
+  switch(kind){
+    case 'knock':knock(.95,.26,-.25);knock(1.59,.3,-.25);knock(2.45,.22,-.25); bolt(2.77,.084,-.21);break;
+    case 'mimic':
+      for(const t of [1.1,1.77,2.44]){impact(t-.052,.019,.36,[144,301,557],31);impact(t,.205,.36,[72,138,263,1073],43);
+        let noise=rng(4571);layer(t,.32,.16,.36,x=>noise()*Math.exp(-x*22)*Math.min(1,x*500)*(.5+.5*Math.cos(51*x)));}
+      grit(2.72,.34,.064,.38,900,6800,x=>Math.exp(-x*16));break;
+    case 'boots':boot(.98,.39,-.47,7832);boot(1.68,.31,.05,12193);boot(2.63,.23,.48,4512);
+      impact(2.87,.028,.38,[1201,1902,2481],23);break;
+    case 'send':impact(.19,.095,.64,[360,662,1480],51);boot(.89,.24,.62,7832);boot(1.59,.19,.62,12193);
+      boot(2.54,.14,.62,4512);drag(2.91,.98,.16,-.35);break;
+    case 'wrong':impact(.25,.065,-.55,[360,662,1480],51);drag(1.1,2.05,.25,-.6);knock(2.91,.15,-.7);knock(3.14,.115,-.7);break;
+    case 'pump':drag(.54,1.25,.11,-.52);boot(1.3,.14,-.35,311);boot(2.25,.25,.05,701);boot(3.18,.33,.47,1586);drag(3.6,1.05,.14,.36);break;
+    case 'b2':drip(1.03,.055,-.18);drip(1.9,.031,-.04);drip(2.94,.046,.12);break;
+    case 'seal': drag(.32,1.12,.14,.6);bolt(1.39,.25,.6);knock(2.63,.08,.66);knock(3.17,.075,.66);break;
+    case 'exit':bolt(.32,.23,-.36);boot(1.46,.20,-.35,133);boot(2.13,.18,-.1,721);drip(2.79,.057,.32);
+      drag(4.32,1.25,.043,.67);for(const [t,a] of [[4.7,.071],[5.15,.081],[5.5,.09]]) knock(t,a,.7);break;
+  }
+  const echoes=(kind==='pump'||kind==='send')?[[.037,.17],[.069,.27],[.127,.18],[.211,.105],[.331,.06],[.463,.033]]:
+    [[.023,.23],[.047,.16],[.085,.13],[.139,.087],[.211,.055],[.317,.032]];
+  const stereo=[new Float32Array(n),new Float32Array(n)];
+  for(let c=0;c<2;c++) for(let i=0;i<n;i++){
+    let z=dry[c][i];for(let j=0;j<echoes.length;j++){const [d,a]=echoes[j],k=i-Math.round((d+c*.003)*S);
+      if(k>3){const f=dry[j%2?1-c:c];z+=a*(.58*f[k]+.42*f[k-3]);}}
+    stereo[c][i]=.73*Math.tanh(1.4*z)*Math.min(1,i/(S*.025),(n-i)/(S*.15));
+  }
+  return {stereo,seconds};
+}
+const $=id=>document.getElementById(id);
+const model={phase:'boot',selected:null,route:null,muted:false,done:new Set(),sealed:false};
+const letters={knock:'A',mimic:'B',boots:'C'};
+const notes={knock:'三次落在同一处的硬响，最后有一声锁舌刮擦。每次响声后都没有水声。',
+  mimic:'三个闷响间隔完全相同，方向也没动。每次闷响前都有很轻的短声，最后才响起一小截像水的沙声。',
+  boots:'三次落地，有近有远，间隔不均。每次先是鞋底闷响，随后各自有细碎的水声散开。'};
+const waves=new Map(); let audio=null,gain=null,source=null,raf=0,clock=null;
+const canvas=$('wave'), pen=canvas.getContext('2d');
+function getWave(k){if(!waves.has(k))waves.set(k,makeFoley(k));return waves.get(k);}
+function draw(k,p=0){
+  const w=canvas.width,h=canvas.height;
+  pen.clearRect(0,0,w,h);pen.strokeStyle='#405544';pen.beginPath();pen.moveTo(0,h/2);pen.lineTo(w,h/2);pen.stroke();
+  if(!k)return;
+  const data=getWave(k).stereo, dx=Math.floor(data[0].length/w);
+  pen.beginPath();pen.strokeStyle='#a0d7a2';
+  for(let x=0;x<w;x++){let peak=0;for(let j=0;j<dx;j+=6){const i=x*dx+j;peak=Math.max(peak,Math.abs(data[0][i]),Math.abs(data[1][i]));}
+    const y=Math.min(h*.47,peak*h*1.8);pen.moveTo(x,h/2-y);pen.lineTo(x,h/2+y);}
+  pen.stroke();if(p>0){pen.fillStyle='#ffd99e';pen.fillRect(Math.min(w-2,p*w),0,2,h);}
+}
+function stop(reset=true){
+  if(source){try{source.stop();}catch{}source.disconnect();source=null;}
+  cancelAnimationFrame(raf);clearTimeout(clock); clock=null;$('stop').disabled=true;
+  if(reset&&model.phase==='desk'){draw(model.selected);$('counter').textContent=model.selected?'片段 '+letters[model.selected]:'待选片段';}
+}
+function play(k,{show=false,at=null,callback=null}={}){
+  stop(false);
+  const {stereo,seconds}=getWave(k);
+  if(!model.muted){
+    try{
+      if(!audio){const AC=window.AudioContext||window.webkitAudioContext; audio=new AC();gain=audio.createGain();gain.gain.value=.73;gain.connect(audio.destination);}
+      audio.resume().catch(audioUnavailable);
+      const b=audio.createBuffer(2,stereo[0].length,S);
+      b.copyToChannel(stereo[0],0);b.copyToChannel(stereo[1],1);const s=audio.createBufferSource();s.buffer=b;s.connect(gain);s.start();source=s;
+    }catch{audioUnavailable();}
+  }
+  if(show)$('stop').disabled=false;
+  const started=performance.now();
+  function tick(now){const t=clip((now-started)/1000,0,seconds);if(show){draw(k,t/seconds);$('counter').textContent=t.toFixed(1)+' / '+seconds.toFixed(1)+' 秒';}
+    if(t<seconds)raf=requestAnimationFrame(tick);else if(show)stop();}
+  raf=requestAnimationFrame(tick);
+  if(callback)clock=setTimeout(()=>{clock=null;callback();},1000*(at??seconds));
+}
+function audioUnavailable(){model.muted=true;renderMute();if(model.phase==='desk')$('notes').open=true;}
+function renderMute(){$('toggle').textContent=model.muted?'开启声音':'静音';$('toggle').setAttribute('aria-pressed',String(model.muted));if(gain&&audio){gain.gain.cancelScheduledValues(audio.currentTime);gain.gain.setTargetAtTime(model.muted?0:.73,audio.currentTime,.025);}}
+function renderDesk(){
+  for(const b of document.querySelectorAll('[data-clip]'))b.setAttribute('aria-pressed',String(b.dataset.clip===model.selected));
+  for(const b of document.querySelectorAll('[data-route]'))b.setAttribute('aria-pressed',String(b.dataset.route===model.route));
+  $('listen').disabled=!model.selected;$('transmit').disabled=!(model.selected&&model.route);
+  $('patch').textContent=(model.selected?'片段 '+letters[model.selected]:'未选片段')+' → '+({b2:'B2 检修间',pump:'P1 备用泵房'}[model.route]??'未接扬声器');
+  $('notesText').textContent=notes[model.selected]??'先选一段。';
+}
+function begin(muted){
+  stop();Object.assign(model,{phase:'desk',selected:null,route:null,muted,sealed:false});model.done.clear();
+  $('boot').hidden=true;$('game').hidden=false;$('desk').hidden=false;$('verify').hidden=true;$('end').hidden=true;$('feedback').hidden=true;
+  $('step').textContent='01 / 截取';$('goal').textContent='用旧录音把老陈的脚步送进空房间。再用现场麦克风判断什么时候能开 B2。';
+  $('caption').textContent='选一段试听。听不清时，打开下方的声纹笔记。';$('notes').open=muted;
+  $('readPump').textContent='';$('readB2').textContent='';$('open').disabled=true;$('isolate').disabled=true;$('isolate').textContent='落下 P1 隔离闸';$('verifyState').textContent='先复听两路，再操作门闸。';$('counter').textContent='待选片段';draw();renderMute();renderDesk();
+  for(const b of document.querySelectorAll('[data-scan]'))b.disabled=false;
+  document.querySelector('[data-clip]').focus();
+}
+$('start').onclick=()=>begin(false);$('silent').onclick=()=>begin(true);
+$('toggle').onclick=()=>{model.muted=!model.muted;renderMute();if(model.muted&&model.phase==='desk')$('notes').open=true;};
+$('replay').onclick=()=>begin(model.muted);
+$('stop').onclick=()=>stop();
+for(const b of document.querySelectorAll('[data-clip]'))b.onclick=()=>{
+  stop(false);model.selected=b.dataset.clip;$('counter').textContent='片段 '+letters[model.selected];$('caption').textContent='已截取片段 '+letters[model.selected]+'。回放只走耳机。';
+  draw(model.selected);renderDesk();
+};
+$('listen').onclick=()=>{if(!model.selected)return;$('caption').textContent=model.muted?notes[model.selected]:'回放中。留意每一声过后，声音有没有变化。';play(model.selected,{show:true});};
+for(const b of document.querySelectorAll('[data-route]'))b.onclick=()=>{model.route=b.dataset.route;renderDesk();};
+function report(s){$('feedback').hidden=false;$('feedback').textContent=s;}
+$('transmit').onclick=()=>{
+  if(model.phase!=='desk'||!model.selected||!model.route)return;
+  if(model.route==='b2'){play('wrong');report('B2 的门把手猛地转了半圈。阿遥发来两个字：「别播。」\n你切断了输出，门还锁着。');return;}
+  if(model.selected!=='boots'){play('wrong');report(model.selected==='knock'?'泵房回了一声空响。B2 门外的拖擦声没走。':'播完后三声闷响，走廊里又传来完全相同的三声。它还在原地。');return;}
+  play('send');model.phase='verify';$('step').textContent='02 / 复听';$('goal').textContent='不要把播出去的录音当成现场。复听两路环境麦克风。';
+  $('desk').hidden=true;$('feedback').hidden=true;$('verify').hidden=false;$('verifyTitle').focus();
+};
+for(const b of document.querySelectorAll('[data-scan]'))b.onclick=()=>{
+  if(model.phase!=='verify'||model.sealed)return;const k=b.dataset.scan;
+  const out=$(k==='pump'?'readPump':'readB2'),other=$(k==='pump'?'readB2':'readPump');
+  if(other.textContent==='正在监听…')other.textContent='';
+  out.textContent='正在监听…';play(k,{at:k==='pump'?4.65:3.12,callback:()=>{
+    if(model.phase!=='verify')return;model.done.add(k);
+    out.textContent=k==='pump'?'P1：积水里的脚步越来越近。最后一个脚步落下后，有一阵刮擦，朝门口折返。':'B2：只有贴着门边的滴水声。没有脚步。';
+    $('open').disabled=model.done.size<2;$('isolate').disabled=model.done.size<2;if(model.done.size===2)$('verifyState').textContent='两路已复听。等你操作。';
+  }});
+};
+$('isolate').onclick=()=>{
+  if(model.phase!=='verify'||model.done.size!==2||model.sealed)return;
+  model.sealed=true;$('isolate').disabled=true;$('isolate').textContent='P1 已隔离';$('open').disabled=true;
+  for(const b of document.querySelectorAll('[data-scan]'))b.disabled=true;
+  $('verifyState').textContent='P1 隔离闸正在下降…';
+  play('seal',{at:2.2,callback:()=>{
+    if(model.phase!=='verify')return;$('open').disabled=false;
+    $('verifyState').textContent='P1 闸锁闭。隔离闸后传来刮擦声，B2 一侧没有。';
+  }});
+};
+$('open').onclick=()=>{
+  if(model.phase!=='verify'||model.done.size!==2||$('open').disabled)return;
+  if(!model.sealed){
+    $('verifyState').textContent='B2 门只开了一指宽。阿遥把它拉回去：「它从泵房那头折回来了。」';
+    play('wrong');return;
+  }
+  model.phase='end';
+  $('verify').hidden=true;$('end').hidden=false;$('step').textContent='03 / 救援完成';
+  $('goal').textContent='B2 已开启。请勿回应 P1。';$('endTitle').focus();play('exit');
+};
+addEventListener('pagehide',()=>{stop(false);if(audio)audio.suspend().catch(()=>{});});
+draw();
+</script></html>
