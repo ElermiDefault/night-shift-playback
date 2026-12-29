@@ -42,26 +42,69 @@ func run():
 	game.player.rotation=Vector3.ZERO
 	game.camera.rotation=Vector3.ZERO
 	game.pitch=0.0
-	await frames(60)
-	check(game.player_steps_played==0 and game.enemy_steps_played>0,"standing still emits no player steps; moving patrol emits steps")
+	await tap(KEY_F)
+	await frames(195)
+	check(game.player_steps_played==0 and game.enemy_steps_played>0 and game.noise_serial==0,"idle emits no steps or noise, actual patrol produces steps")
+	game.reset_level()
+	await tap(KEY_F)
 	game.enemy.position=game.at(Vector2i(5,7))
 	game.enemy.rotation=Vector3.ZERO
 	game.player.rotation=Vector3.ZERO
 	game.camera.rotation=Vector3.ZERO
 	await frames(1)
 	check(game.visible_to(game.enemy.position+Vector3(0,1.52,0),game.player.position+Vector3(0,1.15,0)),"clear hallway LOS")
-	await frames(3)
-	check(game.mode=="chase","aimed flashlight at enemy 6m triggers chase")
+	check(not game.flashlight_hits() and not game.beam.visible and not game.fill.visible,"lamp off shuts down hotspot and flood and excludes light exposure")
+	check(game.heard_noise_at(game.player.position,game.RUN_HEARING) and not game.heard_noise_at(game.player.position,game.WALK_HEARING) and not game.heard_noise_at(game.player.position,game.CROUCH_HEARING),"6m hallway: hears sprint, not walk or crouch")
+	await tap(KEY_F)
+	check(game.flashlight_hits(),"lamp aimed down clear hallway actually exposes enemy")
+	await frames(24)
+	check(game.mode=="chase","light exposure at 6m escalates to chase")
 	game.reset_level()
 	await tap(KEY_F)
 	game.enemy.position=game.at(Vector2i(5,7))
 	game.enemy.rotation=Vector3.ZERO
-	await frames(3)
-	check(game.mode!="chase","flashlight off, still behind enemy at 6m is not detected")
-	game.player.position=game.at(Vector2i(1,5))
-	game.enemy.position=game.at(Vector2i(3,5))
+	await frames(25)
+	check(game.mode!="chase","flashlight off, motionless behind enemy at 6m undetected")
+	# Isolated wall/occlusion and sound origin fixtures.
+	game.reset_level()
+	await tap(KEY_F)
+	game.player.position=Vector3(4.10,0,15)
+	game.enemy.position=Vector3(7.92,0,15)
+	game.player.rotation.y=PI/2
 	await frames(2)
-	check(not game.visible_to(game.enemy.position+Vector3(0,1.5,0),game.player.position+Vector3(0,1.15,0)),"solid wall blocks LOS")
+	check(not game.acoustic_path(),"wall blocks direct acoustic path")
+	check(game.heard_noise_at(game.player.position,game.RUN_HEARING) and not game.heard_noise_at(game.player.position,game.WALK_HEARING),"wall attenuation: nearby loud run heard, quieter walk not heard")
+	game.creature_voice("search","拖擦声")
+	check(game.last_cue_muffled and game.last_cue_distance<4.5 and game.last_caption.contains("近处") and game.last_caption.contains("隔墙"),"actual near blocked sound produces approximate muffled caption")
+	var quiet_db=game.enemy_voice.volume_db
+	var quiet_cutoff=game.enemy_voice.attenuation_filter_cutoff_hz
+	game.player.position=game.at(Vector2i(5,9))
+	game.player.rotation=Vector3.ZERO
+	game.enemy.position=game.at(Vector2i(5,5))
+	await frames(2)
+	# This fixture is obscured; distant sound cannot create a tracking caption.
+	game.caption_time=0
+	game.creature_voice("search","拖擦声")
+	check(game.caption_time==0,"far blocked event outside audible radius emits no caption")
+	game.player.position=game.at(Vector2i(5,9))
+	game.player.rotation=Vector3.ZERO
+	game.enemy.position=game.at(Vector2i(5,7))
+	await frames(2)
+	game.creature_voice("search","拖擦声")
+	check(game.caption_time>0 and not game.last_cue_muffled and game.last_caption.contains("前方") and not game.last_caption.contains("近处"),"clear midrange actual event gives broad directional caption")
+	check(game.enemy_voice.volume_db>quiet_db and game.enemy_voice.attenuation_filter_cutoff_hz>quiet_cutoff,"clear emitter gain/high frequencies exceed muffled emitter")
+	game.reset_level()
+	await tap(KEY_F)
+	game.player.position=Vector3(4.10,0,15)
+	game.enemy.position=Vector3(7.92,0,15)
+	await frames(2)
+	var origin=game.cell_at(game.player.position)
+	game.emit_noise(game.RUN_HEARING)
+	await frames(2)
+	check(game.mode=="listen" and game.target_cell==origin and game.enemy_speed==0,"heard event stops enemy to listen toward actual origin")
+	game.player.position=game.at(Vector2i(1,9))
+	await frames(12)
+	check(game.target_cell==origin,"silent hidden relocation does not magically update noise target")
 	game.reset_level()
 	await tap(KEY_F)
 	key(KEY_S,true)
@@ -76,14 +119,9 @@ func run():
 	await frames(45)
 	key(KEY_A,false)
 	key(KEY_SHIFT,false)
-	check(game.stamina<.95 and game.player_steps_played>=3,"sprint spends stamina and produces steps")
+	check(game.stamina<.95 and game.player_steps_played>=3 and game.noise_serial==game.player_steps_played,"sprint spends stamina and emits exactly one hearing pulse per step")
 	await frames(30)
-	check(game.stamina>.90,"stamina recovers when standing")
-	game.player_sound.stop()
-	game.enemy_sound.stop()
-	game.effects.stop()
-	game.vent.stop()
+	check(game.stamina>.90,"stamina recovers")
 	game.queue_free()
-	await process_frame
 	await process_frame
 	quit(0)
